@@ -27,6 +27,12 @@ This is an exact static recreation of the Stengärde Getgård website, featuring
 - **Recipes** (`recept/`) - Recipe grid with hover effects
 - **Product Pages** - Individual cheese product details
 
+### 📧 Contact Form Integration
+- **Email Backend** - PHP script for form submissions via Postmark
+- **Multiple Implementations** - Standalone HTML, Vue.js component, or basic form
+- **Production Ready** - Rate limiting, spam protection, and error handling
+- **Easy Setup** - Works with Digital Ocean/Ploi hosting
+
 ### 🛠️ Technical Stack
 - **Vanilla JavaScript** - Converted from original Vue.js
 - **CSS3 Animations** - Hardware-accelerated transforms
@@ -82,8 +88,32 @@ stengarde-getgard/
 │   ├── landing-animation.js
 │   └── swiper-config.js
 ├── images/                   # Optimized images
-└── assets/                   # SVG sprites and icons
+├── assets/                   # SVG sprites and icons
+└── contact-form/             # Email functionality
+    ├── contact.php          # Simple PHP backend
+    ├── contact-improved.php # Advanced version with security
+    ├── config.php           # Configuration management
+    ├── contact-form.html    # Standalone HTML form
+    ├── contact-vue-component.js # Vue.js component
+    └── CONTACT-FORM-SETUP.md # Complete setup guide
 ```
+
+## 📧 Contact Form Setup
+
+For email functionality on your static site, this project includes a complete contact form solution:
+
+### Quick Setup
+1. **Configure Postmark**: Get your API key from your Postmark account
+2. **Update `contact.php`**: Add your API key and email addresses
+3. **Upload to server**: Place the PHP file in your website root
+4. **Choose implementation**: Use standalone HTML or Vue.js component
+
+### Available Options
+- **Simple Setup** (`contact.php` + `contact-form.html`) - Works immediately with minimal setup
+- **Advanced Setup** (`contact-improved.php` + `config.php`) - Includes rate limiting, logging, and enhanced security
+- **Vue.js Integration** (`contact-vue-component.js`) - Drop-in replacement for existing Vue forms
+
+📖 **Complete Guide**: See `CONTACT-FORM-SETUP.md` for detailed instructions, configuration options, and troubleshooting.
 
 ## 🧪 Testing & Debug Tools
 
