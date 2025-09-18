@@ -1,0 +1,350 @@
+/*
+ * Spacing Adjustments to Match Production Site
+ * Based on analysis of https://stengardegetgard.com/
+ *
+ * Key findings: Production site uses much tighter spacing overall
+ * - Minimal gaps between navigation and content
+ * - Closer section spacing
+ * - Compact navigation
+ * - Sections flow more closely with wave dividers
+ */
+
+/* ===== NAVIGATION SPACING ADJUSTMENTS ===== */
+
+/* Reduce navbar top margins - production uses tighter spacing */
+.o-navbar+.o-contactheader,
+.o-navbar+.o-product-header,
+.o-navbar+.o-recipe-header,
+.o-navbar+.o-recipe-listing,
+.o-navbar+.o-shop-listing {
+    margin-top: 20px; /* Reduced from 30px */
+}
+
+@media (min-width: 768px) {
+    .o-navbar+.o-contactheader,
+    .o-navbar+.o-product-header,
+    .o-navbar+.o-recipe-header,
+    .o-navbar+.o-recipe-listing,
+    .o-navbar+.o-shop-listing {
+        margin-top: 80px; /* Reduced from 125px */
+    }
+}
+
+@media (min-width: 1024px) {
+    .o-navbar+.o-contactheader,
+    .o-navbar+.o-product-header,
+    .o-navbar+.o-recipe-header,
+    .o-navbar+.o-recipe-listing,
+    .o-navbar+.o-shop-listing {
+        margin-top: 100px; /* Reduced from 145px */
+    }
+}
+
+@media (min-width: 1200px) {
+    .o-navbar+.o-contactheader,
+    .o-navbar+.o-product-header,
+    .o-navbar+.o-recipe-header,
+    .o-navbar+.o-recipe-listing,
+    .o-navbar+.o-shop-listing {
+        margin-top: 120px; /* Reduced from 175px */
+    }
+}
+
+@media (min-width: 1600px) {
+    .o-navbar+.o-contactheader,
+    .o-navbar+.o-product-header,
+    .o-navbar+.o-recipe-header,
+    .o-navbar+.o-recipe-listing,
+    .o-navbar+.o-shop-listing {
+        margin-top: 140px; /* Reduced from 210px */
+    }
+}
+
+/* ===== HOMEPAGE SPACING ADJUSTMENTS ===== */
+
+/* Header section - reduce padding for tighter spacing */
+.o-homeheader {
+    padding: 2rem 0 3rem; /* Reduced from 3rem 0 5rem */
+}
+
+@media (min-width: 768px) {
+    .o-homeheader {
+        padding: 5rem 0; /* Reduced from 8rem 0 */
+    }
+}
+
+@media (min-width: 992px) {
+    .o-homeheader {
+        padding: 6rem 0; /* Reduced from 8rem 0 */
+    }
+}
+
+@media (min-width: 1600px) {
+    .o-homeheader {
+        padding: 6rem 0 7rem; /* Reduced from 8rem 0 9rem */
+    }
+}
+
+/* Intro section - tighter margins */
+.o-homeintro {
+    margin: 2rem 0 3rem; /* Reduced from 3rem 0 4rem */
+}
+
+@media (min-width: 768px) {
+    .o-homeintro {
+        margin: 2rem 0 3rem; /* Reduced from 3rem 0 4.5rem */
+    }
+}
+
+@media (min-width: 1200px) {
+    .o-homeintro {
+        margin: 2rem 0 4rem; /* Reduced from 3rem 0 5.5rem */
+    }
+}
+
+@media (min-width: 1600px) {
+    .o-homeintro {
+        margin: 1rem 0 4rem; /* Reduced from 1rem 0 5.5rem */
+    }
+}
+
+/* Cheese section - closer spacing */
+.o-homecheese {
+    margin: 1.5rem 0; /* Reduced from 2rem 0 */
+}
+
+@media (min-width: 768px) {
+    .o-homecheese {
+        margin: 3rem 0; /* Reduced from 5rem 0 */
+    }
+}
+
+@media (min-width: 1200px) {
+    .o-homecheese {
+        margin: 4rem 0; /* Reduced from 6rem 0 */
+    }
+}
+
+/* Recipe section - much tighter on desktop */
+.o-homerecipe {
+    margin: 1.5rem 0; /* Reduced from 2rem 0 */
+}
+
+@media (min-width: 1600px) {
+    .o-homerecipe {
+        margin: 80px 0; /* Significantly reduced from 150px 0 */
+    }
+}
+
+/* Quote slider - less negative margin for tighter flow */
+.o-quoteslider {
+    margin-top: -2rem; /* Reduced from -4rem */
+}
+
+@media (min-width: 768px) {
+    .o-quoteslider {
+        margin-top: -5rem; /* Reduced from -9rem */
+    }
+}
+
+@media (min-width: 992px) {
+    .o-quoteslider {
+        margin-top: -10vw; /* Reduced from -18vw */
+    }
+}
+
+@media (min-width: 1600px) {
+    .o-quoteslider {
+        margin-top: -16vw; /* Reduced from -24vw */
+    }
+}
+
+/* Calendar section - closer spacing */
+.o-homecalendar {
+    margin: 4rem 0 2rem; /* Reduced from 6rem 0 2rem */
+}
+
+@media (min-width: 992px) {
+    .o-homecalendar {
+        margin: 4rem 0; /* Reduced from 6rem 0 */
+    }
+}
+
+/* ===== CONTACT PAGE SPACING ADJUSTMENTS ===== */
+
+/* Contact header - tighter padding */
+.o-contactheader {
+    padding-bottom: 2rem; /* Reduced from 3rem */
+}
+
+@media (min-width: 992px) {
+    .o-contactheader {
+        padding-bottom: 2rem; /* Reduced from 3rem */
+    }
+}
+
+/* Contact form - closer spacing */
+.o-contactform {
+    margin-top: 1.5rem; /* Reduced from 2rem */
+}
+
+@media (min-width: 992px) {
+    .o-contactform {
+        margin-top: 2.5rem; /* Reduced from 4rem */
+    }
+}
+
+/* Contact methods section - add some spacing */
+.o-contactmethods {
+    margin: 2rem 0 3rem 0;
+}
+
+@media (min-width: 768px) {
+    .o-contactmethods {
+        margin: 3rem 0 4rem 0;
+    }
+}
+
+/* ===== SHOP PAGE SPACING ADJUSTMENTS ===== */
+
+/* Shop listing - closer spacing */
+.o-shop-listing {
+    margin-bottom: 5rem; /* Reduced from 8rem */
+}
+
+/* Shop header - tighter spacing */
+.o-page-header {
+    margin-bottom: 3rem;
+    padding: 2rem 0;
+}
+
+@media (min-width: 768px) {
+    .o-page-header {
+        margin-bottom: 4rem;
+        padding: 3rem 0;
+    }
+}
+
+/* Product items - closer spacing */
+.c-shop-listing__item {
+    margin-bottom: 3rem;
+}
+
+@media (min-width: 768px) {
+    .c-shop-listing__item {
+        margin-bottom: 2rem;
+    }
+}
+
+/* ===== WAVE CONTENT ADJUSTMENTS ===== */
+
+/* Wave content sections - tighter margins and padding */
+.o-wave-content {
+    margin-top: -30px; /* Reduced from -50px */
+    margin-bottom: 2rem; /* Reduced from 3rem */
+}
+
+.o-wave-content--padding-bottom {
+    padding-bottom: 5rem; /* Reduced from 8rem */
+}
+
+/* ===== GENERAL SECTION IMPROVEMENTS ===== */
+
+/* Reduce paragraph spacing for tighter text flow */
+p + p {
+    margin-top: 1.5rem; /* Reduced from 2rem */
+}
+
+/* Tighter button spacing */
+.c-button {
+    padding: 0.5rem; /* Reduced from 0.7rem */
+}
+
+/* Footer - closer spacing */
+.o-footer {
+    padding: 2rem 0; /* Reduced from 3rem 0 */
+}
+
+/* ===== MOBILE-SPECIFIC ADJUSTMENTS ===== */
+
+@media (max-width: 767.98px) {
+    /* Mobile content padding */
+    #content {
+        padding-top: 40px; /* Reduced from 50px */
+    }
+
+    /* Tighter mobile sections */
+    .o-homeheader {
+        padding: 1.5rem 0 2rem; /* Much tighter on mobile */
+    }
+
+    .o-homeintro,
+    .o-homecheese,
+    .o-homerecipe {
+        margin: 1rem 0; /* Much closer on mobile */
+    }
+
+    .o-homecalendar {
+        margin: 2rem 0 1rem;
+    }
+}
+
+/* ===== TYPOGRAPHY SPACING ADJUSTMENTS ===== */
+
+/* Tighter heading margins to match production */
+h1, h2, h3, h4 {
+    margin: 1.5rem 0 0.5rem; /* Reduced from 2.75rem 0 1rem */
+}
+
+/* Section titles - closer to content */
+.c-contactform__title,
+.c-homecalendar__title,
+.c-homecheese__section-title,
+.c-homecheese__title,
+.c-homeheader__title,
+.c-homerecipe__title,
+.c-quoteslider__title {
+    margin-bottom: 1rem; /* Add consistent bottom margin */
+}
+
+/* ===== FINE-TUNING FOR EXACT MATCH ===== */
+
+/* Container padding adjustments */
+@media (min-width: 1200px) {
+    .container {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+}
+
+/* Grid spacing - tighter gutters */
+.row {
+    margin-left: -10px;
+    margin-right: -10px;
+}
+
+[class*="col-"] {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+/* Product grid specific adjustments */
+.c-homecheese__linkwrapper {
+    margin-top: 1rem; /* Reduced from 2rem */
+}
+
+/* Quote slider content spacing */
+.c-quoteslider p + p {
+    margin-top: 1rem;
+}
+
+/* Calendar list tighter spacing */
+.c-homecalendar__list li + li {
+    margin-top: 1rem; /* Reduced from 1.5rem */
+}
+
+@media (min-width: 1600px) {
+    .c-homecalendar__list li + li {
+        margin-top: 0.3rem; /* Reduced from 0.5rem */
+    }
+}

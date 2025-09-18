@@ -1,0 +1,199 @@
+/*
+ * Mobile-Specific Spacing Fixes
+ * Critical adjustments for mobile layouts to match production exactly
+ */
+
+@media (max-width: 767.98px) {
+    /* Navigation - much tighter on mobile */
+    .o-navbar {
+        height: 60px; /* Reduced from 80px */
+    }
+
+    #content {
+        padding-top: 35px; /* Reduced from 50px - very tight like production */
+    }
+
+    /* Header section - minimal padding on mobile */
+    .o-homeheader {
+        padding: 1rem 0 1.5rem !important; /* Much tighter than desktop */
+    }
+
+    /* All main sections - very close spacing on mobile */
+    .o-homeintro {
+        margin: 0.5rem 0 1rem !important;
+    }
+
+    .o-homecheese {
+        margin: 0.5rem 0 !important;
+    }
+
+    .o-homerecipe {
+        margin: 0.5rem 0 !important;
+    }
+
+    .o-quoteslider {
+        margin-top: -1rem !important; /* Much less negative margin */
+    }
+
+    .o-homecalendar {
+        margin: 1.5rem 0 0.5rem !important;
+    }
+
+    /* Contact page mobile spacing */
+    .o-contactheader {
+        padding-bottom: 1rem !important;
+    }
+
+    .o-contactmethods {
+        margin: 1rem 0 1.5rem 0 !important;
+    }
+
+    .o-contactform {
+        margin-top: 1rem !important;
+    }
+
+    /* Shop page mobile */
+    .o-page-header {
+        margin-bottom: 1.5rem !important;
+        padding: 1rem 0 !important;
+    }
+
+    .c-shop-listing__item {
+        margin-bottom: 1.5rem !important;
+    }
+
+    /* Mobile typography - tighter */
+    h1, h2, h3, h4 {
+        margin: 1rem 0 0.3rem !important;
+    }
+
+    p {
+        margin-bottom: 0.8rem !important;
+    }
+
+    p + p {
+        margin-top: 1rem !important;
+    }
+
+    /* Footer - minimal on mobile */
+    .o-footer {
+        padding: 1.5rem 0 !important;
+    }
+
+    /* Wave content - less spacing on mobile */
+    .o-wave-content {
+        margin-top: -20px !important;
+        margin-bottom: 1rem !important;
+    }
+
+    /* Buttons - tighter on mobile */
+    .c-button {
+        padding: 0.4rem !important;
+        min-width: 180px !important;
+    }
+
+    .c-button--small {
+        min-width: 75px !important;
+    }
+
+    /* Container - minimal mobile padding */
+    .container {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+    }
+
+    /* Grid - tighter gutters on mobile */
+    .row {
+        margin-left: -5px !important;
+        margin-right: -5px !important;
+    }
+
+    [class*="col-"] {
+        padding-left: 5px !important;
+        padding-right: 5px !important;
+    }
+
+    /* Mobile-specific elements */
+    .c-homeheader__image {
+        width: 240px !important; /* Smaller on mobile */
+        margin: 0.5rem 0 0 !important;
+    }
+
+    .c-homeintro p {
+        font-size: 1rem !important; /* Smaller text, less spacing */
+        margin: 0 !important;
+    }
+
+    .c-homeintro p + p {
+        margin-top: 1rem !important;
+    }
+
+    .c-homecheese__title {
+        margin: 1rem 0 0.5rem !important;
+    }
+
+    .c-homecheese__linkwrapper {
+        margin-top: 0.8rem !important;
+    }
+
+    /* Calendar mobile adjustments */
+    .c-homecalendar__list li {
+        padding: 15px 10px !important; /* Tighter padding */
+    }
+
+    .c-homecalendar__list li + li {
+        margin-top: 0.8rem !important;
+    }
+
+    /* Contact form mobile */
+    .c-contactform__row {
+        margin-top: 0.8rem !important;
+    }
+
+    .c-contactform__title {
+        margin-bottom: 1.5rem !important;
+    }
+
+    /* Mobile navigation adjustments */
+    .c-navigation-sm {
+        height: 40px !important; /* Even smaller */
+    }
+}
+
+/* Portrait phone specific adjustments */
+@media (max-width: 414px) and (orientation: portrait) {
+    .o-homeheader {
+        padding: 0.8rem 0 1rem !important;
+    }
+
+    .container {
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+    }
+
+    .c-homeheader__image {
+        width: 200px !important;
+    }
+
+    h1 {
+        font-size: 2rem !important;
+    }
+
+    h2 {
+        font-size: 1.5rem !important;
+    }
+}
+
+/* Landscape phone adjustments */
+@media (max-width: 767.98px) and (orientation: landscape) and (max-height: 500px) {
+    .o-homeheader {
+        padding: 0.5rem 0 !important;
+    }
+
+    .o-homeintro,
+    .o-homecheese,
+    .o-homerecipe,
+    .o-homecalendar {
+        margin: 0.3rem 0 !important;
+    }
+}
