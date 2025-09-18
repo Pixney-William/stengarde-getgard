@@ -1,0 +1,104 @@
+/*
+ * Static Navbar Fix - Make navbar always visible like production
+ * Based on production site analysis showing static navigation
+ */
+
+/* Make navbar always visible - no hide/show behavior */
+.o-navbar {
+    position: fixed !important;
+    top: 0 !important;
+    z-index: 99 !important;
+    transition: background-color 0.3s ease-in-out !important;
+    /* Remove top transition that causes hide/show */
+}
+
+/* Override any scroll-based top positioning */
+.o-navbar[style*="top"] {
+    top: 0 !important;
+}
+
+/* Ensure navbar background is consistent */
+.o-navbar {
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Remove white background class behavior that might interfere */
+.o-navbar--white-bg {
+    background: rgba(255, 255, 255, 0.95) !important;
+}
+
+/* Ensure consistent navbar height across all breakpoints */
+@media (min-width: 768px) {
+    .o-navbar {
+        height: 80px !important;
+        display: flex !important;
+    }
+}
+
+@media (min-width: 992px) {
+    .o-navbar {
+        height: 80px !important;
+    }
+}
+
+@media (min-width: 1200px) {
+    .o-navbar {
+        height: 80px !important;
+    }
+}
+
+@media (min-width: 1600px) {
+    .o-navbar {
+        height: 100px !important;
+    }
+}
+
+/* Hide on mobile only */
+@media (max-width: 767.98px) {
+    .o-navbar {
+        display: none !important;
+    }
+}
+
+/* Ensure proper content spacing since navbar is always visible */
+body {
+    padding-top: 0 !important;
+}
+
+/* Adjust page content top margins */
+.o-navbar + .o-contactheader,
+.o-navbar + .o-product-header,
+.o-navbar + .o-recipe-header,
+.o-navbar + .o-recipe-listing,
+.o-navbar + .o-shop-listing {
+    margin-top: 80px !important;
+}
+
+@media (min-width: 1600px) {
+    .o-navbar + .o-contactheader,
+    .o-navbar + .o-product-header,
+    .o-navbar + .o-recipe-header,
+    .o-navbar + .o-recipe-listing,
+    .o-navbar + .o-shop-listing {
+        margin-top: 100px !important;
+    }
+}
+
+/* Special handling for homepage */
+.page-home .o-homeheader {
+    padding-top: 6rem !important;
+}
+
+@media (min-width: 768px) {
+    .page-home .o-homeheader {
+        padding-top: 8rem !important;
+    }
+}
+
+@media (min-width: 1600px) {
+    .page-home .o-homeheader {
+        padding-top: 9rem !important;
+    }
+}

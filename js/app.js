@@ -38,7 +38,7 @@ const StengardeApp = {
     this.state.navbar = document.getElementById('navbar');
   },
 
-  // Initialize navbar scroll behavior
+  // Initialize navbar scroll behavior (static navbar like production)
   initScrollBehavior() {
     const navbar = this.state.navbar;
     if (!navbar) return;
@@ -47,31 +47,20 @@ const StengardeApp = {
     document.body.style.overflowY = 'auto';
     navbar.style.top = '0';
 
-    // Set initial navbar state based on scroll position
-    const currentScrollPos = window.pageYOffset;
-    if (currentScrollPos > 76) {
-      navbar.classList.add('o-navbar--white-bg');
-    }
+    // Static navbar - always visible like production site
+    // No hide/show behavior, just ensure it's always positioned correctly
+    navbar.classList.add('o-navbar--white-bg');
 
+    // Optional: Add subtle scroll indicator or background changes if needed
     window.addEventListener('scroll', () => {
       const currentScrollPos = window.pageYOffset;
 
-      // Show/hide navbar based on scroll direction
-      if (this.state.prevScrollPos > currentScrollPos || currentScrollPos < 10) {
-        // Scrolling UP or near top - show navbar
-        navbar.style.top = '0';
-      } else if (currentScrollPos > 100) {
-        // Scrolling DOWN and past initial threshold - hide navbar
-        navbar.style.top = '-130px';
-      }
-
-      // Handle background color
-      if (currentScrollPos > 76) {
+      // Only handle background opacity/shadow changes, not position
+      if (currentScrollPos > 50) {
         navbar.classList.add('o-navbar--white-bg');
-        navbar.classList.remove('o-navbar--shadow');
+        navbar.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
       } else {
-        navbar.classList.remove('o-navbar--white-bg');
-        navbar.classList.add('o-navbar--shadow');
+        navbar.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.05)';
       }
 
       this.state.prevScrollPos = currentScrollPos;
