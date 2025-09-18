@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animation Test - Stengärde Getgård</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+        .test-result {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .test-pass {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .test-fail {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .test-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        .test-button {
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .test-button:hover {
+            background: #0056b3;
+        }
+        #console-output {
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            padding: 15px;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🧪 Animation & Functionality Test Suite</h1>
+        <p><strong>Testing all animations and cross-browser compatibility for Stengärde Getgård</strong></p>
+
+        <!-- Test Controls -->
+        <div class="test-section">
+            <h2>Test Controls</h2>
+            <button class="test-button" onclick="runAllTests()">Run All Tests</button>
+            <button class="test-button" onclick="clearResults()">Clear Results</button>
+            <button class="test-button" onclick="testSpecificPage('/')">Test Homepage</button>
+            <button class="test-button" onclick="testSpecificPage('/handla/')">Test Shop</button>
+            <button class="test-button" onclick="testSpecificPage('/kontakt.html')">Test Contact</button>
+        </div>
+
+        <!-- Test Results -->
+        <div class="test-section">
+            <h2>Test Results</h2>
+            <div id="test-results"></div>
+        </div>
+
+        <!-- Console Output -->
+        <div class="test-section">
+            <h2>Console Output</h2>
+            <div id="console-output"></div>
+        </div>
+
+        <!-- Browser Information -->
+        <div class="test-section">
+            <h2>Browser Information</h2>
+            <div id="browser-info"></div>
+        </div>
+    </div>
+
+    <script>
+        // Test results container
+        const resultsContainer = document.getElementById('test-results');
+        const consoleOutput = document.getElementById('console-output');
+        const browserInfo = document.getElementById('browser-info');
+
+        // Console capture
+        const originalConsole = {
+            log: console.log,
+            error: console.error,
+            warn: console.warn
+        };
+
+        function captureConsole() {
+            ['log', 'error', 'warn'].forEach(method => {
+                console[method] = function(...args) {
+                    originalConsole[method].apply(console, args);
+                    consoleOutput.textContent += `[${method.toUpperCase()}] ${args.join(' ')}\n`;
+                    consoleOutput.scrollTop = consoleOutput.scrollHeight;
+                };
+            });
+        }
+
+        // Browser detection
+        function detectBrowser() {
+            const userAgent = navigator.userAgent;
+            let browser = 'Unknown';
+
+            if (userAgent.indexOf('Chrome') > -1) browser = 'Chrome';
+            else if (userAgent.indexOf('Firefox') > -1) browser = 'Firefox';
+            else if (userAgent.indexOf('Safari') > -1) browser = 'Safari';
+            else if (userAgent.indexOf('Edge') > -1) browser = 'Edge';
+
+            browserInfo.innerHTML = `
+                <strong>Browser:</strong> ${browser}<br>
+                <strong>User Agent:</strong> ${userAgent}<br>
+                <strong>Viewport:</strong> ${window.innerWidth}x${window.innerHeight}<br>
+                <strong>Device Pixel Ratio:</strong> ${window.devicePixelRatio}<br>
+                <strong>Touch Support:</strong> ${'ontouchstart' in window ? 'Yes' : 'No'}
+            `;
+        }
+
+        // Test helper functions
+        function addResult(title, status, message) {
+            const resultDiv = document.createElement('div');
+            resultDiv.className = `test-result test-${status}`;
+            resultDiv.innerHTML = `<strong>${title}:</strong> ${message}`;
+            resultsContainer.appendChild(resultDiv);
+        }
+
+        function clearResults() {
+            resultsContainer.innerHTML = '';
+            consoleOutput.textContent = '';
+        }
+
+        // Test functions
+        function testJavaScriptFiles() {
+            console.log('Testing JavaScript file availability...');
+
+            const scripts = [
+                '/js/app.js',
+                '/js/viewport-animations.js',
+                '/js/landing-animation.js',
+                '/js/mobile-menu.js'
+            ];
+
+            scripts.forEach(script => {
+                fetch(script)
+                    .then(response => {
+                        if (response.ok) {
+                            addResult(`JS File: ${script}`, 'pass', 'File loads successfully');
+                        } else {
+                            addResult(`JS File: ${script}`, 'fail', `HTTP ${response.status}`);
+                        }
+                    })
+                    .catch(error => {
+                        addResult(`JS File: ${script}`, 'fail', `Error: ${error.message}`);
+                    });
+            });
+        }
+
+        function testIntersectionObserver() {
+            console.log('Testing Intersection Observer support...');
+
+            if ('IntersectionObserver' in window) {
+                addResult('Intersection Observer', 'pass', 'Supported - Viewport animations will work');
+
+                // Test creating an observer
+                try {
+                    const observer = new IntersectionObserver(() => {});
+                    observer.disconnect();
+                    addResult('Intersection Observer Creation', 'pass', 'Can create observers successfully');
+                } catch (error) {
+                    addResult('Intersection Observer Creation', 'fail', `Error: ${error.message}`);
+                }
+            } else {
+                addResult('Intersection Observer', 'fail', 'Not supported - Viewport animations may not work');
+            }
+        }
+
+        function testLocalStorage() {
+            console.log('Testing localStorage for landing animation...');
+
+            try {
+                localStorage.setItem('test', 'value');
+                localStorage.removeItem('test');
+                addResult('localStorage', 'pass', 'Available - Landing animation counters will work');
+            } catch (error) {
+                addResult('localStorage', 'fail', `Not available: ${error.message}`);
+            }
+        }
+
+        function testSVGSupport() {
+            console.log('Testing SVG support...');
+
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            const supportsInlineSVG = svg.namespaceURI === 'http://www.w3.org/2000/svg';
+
+            if (supportsInlineSVG) {
+                addResult('SVG Support', 'pass', 'Inline SVG supported');
+            } else {
+                addResult('SVG Support', 'fail', 'Inline SVG not supported');
+            }
+
+            // Test SVG sprite loading
+            fetch('/assets/sprites.svg')
+                .then(response => {
+                    if (response.ok) {
+                        addResult('SVG Sprites', 'pass', 'Sprite file loads successfully');
+                    } else {
+                        addResult('SVG Sprites', 'fail', `HTTP ${response.status}`);
+                    }
+                })
+                .catch(error => {
+                    addResult('SVG Sprites', 'fail', `Error: ${error.message}`);
+                });
+        }
+
+        function testCSS() {
+            console.log('Testing CSS file availability...');
+
+            fetch('/css/theme.css')
+                .then(response => {
+                    if (response.ok) {
+                        addResult('Main CSS', 'pass', 'Theme CSS loads successfully');
+                    } else {
+                        addResult('Main CSS', 'fail', `HTTP ${response.status}`);
+                    }
+                })
+                .catch(error => {
+                    addResult('Main CSS', 'fail', `Error: ${error.message}`);
+                });
+        }
+
+        function testCSSFeatures() {
+            console.log('Testing CSS feature support...');
+
+            const features = [
+                ['CSS Grid', 'grid'],
+                ['CSS Flexbox', 'flex'],
+                ['CSS Transforms', 'transform'],
+                ['CSS Transitions', 'transition'],
+                ['CSS Animations', 'animation']
+            ];
+
+            features.forEach(([name, property]) => {
+                const testEl = document.createElement('div');
+                const supported = property in testEl.style;
+                addResult(`CSS Feature: ${name}`, supported ? 'pass' : 'fail',
+                         supported ? 'Supported' : 'Not supported');
+            });
+        }
+
+        function testAnimationPerformance() {
+            console.log('Testing animation performance...');
+
+            if ('requestAnimationFrame' in window) {
+                addResult('requestAnimationFrame', 'pass', 'Available for smooth animations');
+            } else {
+                addResult('requestAnimationFrame', 'fail', 'Not available - animations may be choppy');
+            }
+
+            // Test for GPU acceleration support
+            const canvas = document.createElement('canvas');
+            const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+            if (gl) {
+                addResult('WebGL/GPU Acceleration', 'pass', 'Available for hardware acceleration');
+            } else {
+                addResult('WebGL/GPU Acceleration', 'warning', 'Not available - animations may be slower');
+            }
+        }
+
+        function testSpecificPage(url) {
+            console.log(`Testing page: ${url}`);
+
+            // Open the page in a new window for testing
+            const testWindow = window.open(url, 'test-window', 'width=1200,height=800');
+
+            if (testWindow) {
+                addResult(`Page Test: ${url}`, 'pass', 'Page opened for manual testing');
+
+                // Add some automated checks after page loads
+                setTimeout(() => {
+                    try {
+                        const doc = testWindow.document;
+                        const hasNavbar = doc.querySelector('.o-navbar');
+                        const hasAnimations = doc.querySelectorAll('[data-animate-in-view]').length > 0;
+
+                        if (hasNavbar) {
+                            addResult(`${url} - Navbar`, 'pass', 'Navbar element found');
+                        } else {
+                            addResult(`${url} - Navbar`, 'warning', 'Navbar element not found');
+                        }
+
+                        if (hasAnimations) {
+                            addResult(`${url} - Animations`, 'pass', `${doc.querySelectorAll('[data-animate-in-view]').length} animation elements found`);
+                        } else {
+                            addResult(`${url} - Animations`, 'warning', 'No animation elements found');
+                        }
+
+                    } catch (error) {
+                        addResult(`${url} - Cross-origin`, 'warning', 'Cannot access due to cross-origin restrictions');
+                    }
+                }, 2000);
+            } else {
+                addResult(`Page Test: ${url}`, 'fail', 'Could not open page - popup blocked?');
+            }
+        }
+
+        function testResponsiveDesign() {
+            console.log('Testing responsive design...');
+
+            const breakpoints = [
+                [320, 568, 'Small Mobile'],
+                [768, 1024, 'Tablet'],
+                [1024, 768, 'Desktop'],
+                [1920, 1080, 'Large Desktop']
+            ];
+
+            breakpoints.forEach(([width, height, name]) => {
+                // We can't actually resize the window, but we can check if CSS supports media queries
+                if (window.matchMedia) {
+                    const mediaQuery = window.matchMedia(`(min-width: ${width}px)`);
+                    addResult(`Responsive: ${name}`, 'pass', `Media query support available`);
+                } else {
+                    addResult(`Responsive: ${name}`, 'fail', 'Media queries not supported');
+                }
+            });
+        }
+
+        function runAllTests() {
+            console.log('Starting comprehensive test suite...');
+            clearResults();
+
+            // Basic browser compatibility
+            detectBrowser();
+            testJavaScriptFiles();
+            testCSS();
+            testCSSFeatures();
+
+            // Animation-specific tests
+            testIntersectionObserver();
+            testLocalStorage();
+            testAnimationPerformance();
+            testSVGSupport();
+            testResponsiveDesign();
+
+            // Summary
+            setTimeout(() => {
+                const passCount = document.querySelectorAll('.test-pass').length;
+                const failCount = document.querySelectorAll('.test-fail').length;
+                const warnCount = document.querySelectorAll('.test-warning').length;
+
+                addResult('TEST SUMMARY', passCount === 0 && failCount === 0 ? 'warning' : (failCount > 0 ? 'fail' : 'pass'),
+                         `${passCount} passed, ${failCount} failed, ${warnCount} warnings`);
+            }, 1000);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            captureConsole();
+            detectBrowser();
+            console.log('Animation test suite ready!');
+        });
+    </script>
+</body>
+</html>

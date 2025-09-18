@@ -1,0 +1,40 @@
+/*
+ * Missing Bootstrap Responsive Display Classes
+ * These classes should be in Bootstrap but are missing from the theme.css
+ */
+
+/* Large screen display utilities */
+@media (min-width: 992px) {
+    .d-lg-none {
+        display: none !important;
+    }
+
+    .d-lg-flex {
+        display: flex !important;
+    }
+
+    .d-lg-block {
+        display: block !important;
+    }
+}
+
+/* Fix navigation text styling to match production */
+.c-navigation-lg-list li a {
+    font-family: "Recoleta W05 Regular", sans-serif !important;
+    font-weight: 400 !important;
+    color: #9b6f4e !important;
+    text-decoration: none !important;
+    border: none !important;
+}
+
+.c-navigation-lg-list li a:hover {
+    color: #7a5a42 !important;
+}
+
+.c-mobile-menu__list li a {
+    font-family: "Recoleta W05 Regular", sans-serif !important;
+    font-weight: 400 !important;
+    color: #3a3a3a !important;
+    text-decoration: none !important;
+    border: none !important;
+}

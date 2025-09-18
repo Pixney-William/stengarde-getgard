@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Console - Stengärde Getgård</title>
+    <link rel="stylesheet" href="css/theme.css">
+    <style>
+        .debug-console {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.9);
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            padding: 20px;
+            overflow-y: auto;
+            z-index: 9999;
+        }
+        .debug-header {
+            color: #00ffff;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .debug-section {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+        }
+        .debug-section h3 {
+            color: #ffff00;
+            margin: 0 0 10px 0;
+        }
+        .success { color: #00ff00; }
+        .error { color: #ff0000; }
+        .warning { color: #ffaa00; }
+        .info { color: #00aaff; }
+
+        .close-debug {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            background: #ff0000;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="debug-console">
+        <div class="debug-header">🔍 STENGÄRDE GETGÅRD DEBUG CONSOLE</div>
+        <button class="close-debug" onclick="this.parentElement.style.display='none'">CLOSE</button>
+
+        <div class="debug-section">
+            <h3>🧪 SYSTEM TESTS</h3>
+            <div id="system-tests"></div>
+        </div>
+
+        <div class="debug-section">
+            <h3>📦 JAVASCRIPT MODULES</h3>
+            <div id="js-modules"></div>
+        </div>
+
+        <div class="debug-section">
+            <h3>🎬 ANIMATION SYSTEMS</h3>
+            <div id="animation-systems"></div>
+        </div>
+
+        <div class="debug-section">
+            <h3>📱 RESPONSIVE & COMPATIBILITY</h3>
+            <div id="compatibility"></div>
+        </div>
+
+        <div class="debug-section">
+            <h3>🚀 PERFORMANCE METRICS</h3>
+            <div id="performance"></div>
+        </div>
+
+        <div class="debug-section">
+            <h3>📋 CONSOLE OUTPUT</h3>
+            <div id="console-output"></div>
+        </div>
+    </div>
+
+    <!-- Load all JavaScript files -->
+    <script src="js/viewport-animations.js"></script>
+    <script src="js/landing-animation.js"></script>
+    <script src="js/swiper-config.js"></script>
+    <script src="js/app.js"></script>
+    <script src="validate-js.js"></script>
+
+    <script>
+        // Debug console functionality
+        const debugSections = {
+            systemTests: document.getElementById('system-tests'),
+            jsModules: document.getElementById('js-modules'),
+            animationSystems: document.getElementById('animation-systems'),
+            compatibility: document.getElementById('compatibility'),
+            performance: document.getElementById('performance'),
+            consoleOutput: document.getElementById('console-output')
+        };
+
+        // Capture console
+        const originalConsole = {
+            log: console.log,
+            error: console.error,
+            warn: console.warn,
+            info: console.info
+        };
+
+        function log(type, message, section = 'consoleOutput') {
+            const timestamp = new Date().toLocaleTimeString();
+            const logElement = document.createElement('div');
+            logElement.className = type;
+            logElement.innerHTML = `[${timestamp}] ${message}`;
+            debugSections[section].appendChild(logElement);
+
+            // Also log to actual console
+            if (originalConsole[type]) {
+                originalConsole[type](message);
+            }
+        }
+
+        // Override console methods
+        ['log', 'error', 'warn', 'info'].forEach(method => {
+            console[method] = function(...args) {
+                log(method === 'log' ? 'info' : method, args.join(' '));
+            };
+        });
+
+        // System tests
+        function runSystemTests() {
+            log('info', '🧪 Running system tests...', 'systemTests');
+
+            // Basic browser features
+            const features = [
+                ['localStorage', () => !!window.localStorage],
+                ['sessionStorage', () => !!window.sessionStorage],
+                ['IntersectionObserver', () => !!window.IntersectionObserver],
+                ['requestAnimationFrame', () => !!window.requestAnimationFrame],
+                ['fetch', () => !!window.fetch],
+                ['Promise', () => !!window.Promise],
+                ['ES6 Classes', () => {
+                    try { eval('class Test {}'); return true; } catch(e) { return false; }
+                }],
+                ['CSS Custom Properties', () => CSS.supports && CSS.supports('--test', 'test')]
+            ];
+
+            features.forEach(([name, test]) => {
+                try {
+                    const result = test();
+                    log(result ? 'success' : 'error',
+                        `${result ? '✅' : '❌'} ${name}: ${result ? 'Supported' : 'Not supported'}`,
+                        'systemTests');
+                } catch (error) {
+                    log('error', `❌ ${name}: Error testing - ${error.message}`, 'systemTests');
+                }
+            });
+        }
+
+        // JavaScript module tests
+        function testJavaScriptModules() {
+            log('info', '📦 Testing JavaScript modules...', 'jsModules');
+
+            const modules = [
+                ['StengardeApp', window.StengardeApp],
+                ['ViewportAnimations', window.ViewportAnimations],
+                ['LandingAnimation', window.LandingAnimation],
+                ['SwiperConfig', window.SwiperConfig]
+            ];
+
+            modules.forEach(([name, module]) => {
+                if (module) {
+                    log('success', `✅ ${name}: Available`, 'jsModules');
+
+                    // Try to instantiate
+                    try {
+                        if (name === 'StengardeApp') {
+                            // StengardeApp is an object, not a class
+                            if (typeof module.init === 'function') {
+                                log('success', `✅ ${name}: Has init method`, 'jsModules');
+                            } else {
+                                log('warning', `⚠️ ${name}: Missing init method`, 'jsModules');
+                            }
+                        } else {
+                            const instance = new module();
+                            log('success', `✅ ${name}: Can instantiate`, 'jsModules');
+                        }
+                    } catch (error) {
+                        log('warning', `⚠️ ${name}: Cannot instantiate - ${error.message}`, 'jsModules');
+                    }
+                } else {
+                    log('error', `❌ ${name}: Not available`, 'jsModules');
+                }
+            });
+        }
+
+        // Animation system tests
+        function testAnimationSystems() {
+            log('info', '🎬 Testing animation systems...', 'animationSystems');
+
+            // Test viewport animations
+            if (window.ViewportAnimations) {
+                try {
+                    const viewportAnimations = new ViewportAnimations();
+                    const testElements = document.querySelectorAll('[data-animate-in-view]');
+                    log('success', `✅ Viewport animations: ${testElements.length} elements ready for animation`, 'animationSystems');
+                } catch (error) {
+                    log('error', `❌ Viewport animations failed: ${error.message}`, 'animationSystems');
+                }
+            }
+
+            // Test landing animation
+            if (window.LandingAnimation) {
+                try {
+                    const landingAnimation = new LandingAnimation();
+                    log('success', '✅ Landing animation: System ready', 'animationSystems');
+
+                    // Check visit counter
+                    const visits = localStorage.getItem('sg_visits');
+                    log('info', `📊 Visit counter: ${visits || 0} visits recorded`, 'animationSystems');
+                } catch (error) {
+                    log('error', `❌ Landing animation failed: ${error.message}`, 'animationSystems');
+                }
+            }
+
+            // Test CSS animation support
+            const animationFeatures = [
+                ['transform', 'translateX(100px)'],
+                ['transition', 'all 0.3s ease'],
+                ['animation', 'none'],
+                ['opacity', '0.5']
+            ];
+
+            const testEl = document.createElement('div');
+            document.body.appendChild(testEl);
+
+            animationFeatures.forEach(([prop, value]) => {
+                try {
+                    testEl.style[prop] = value;
+                    const supported = testEl.style[prop] !== '';
+                    log(supported ? 'success' : 'warning',
+                        `${supported ? '✅' : '⚠️'} CSS ${prop}: ${supported ? 'Supported' : 'Limited support'}`,
+                        'animationSystems');
+                } catch (error) {
+                    log('error', `❌ CSS ${prop}: Error - ${error.message}`, 'animationSystems');
+                }
+            });
+
+            document.body.removeChild(testEl);
+        }
+
+        // Compatibility tests
+        function testCompatibility() {
+            log('info', '📱 Testing responsive & compatibility...', 'compatibility');
+
+            // Viewport info
+            log('info', `📏 Viewport: ${window.innerWidth}x${window.innerHeight}`, 'compatibility');
+            log('info', `📱 Device pixel ratio: ${window.devicePixelRatio}`, 'compatibility');
+            log('info', `👆 Touch support: ${'ontouchstart' in window ? 'Yes' : 'No'}`, 'compatibility');
+
+            // Media query support
+            if (window.matchMedia) {
+                const breakpoints = [
+                    ['(max-width: 767px)', 'Mobile'],
+                    ['(min-width: 768px) and (max-width: 1023px)', 'Tablet'],
+                    ['(min-width: 1024px)', 'Desktop']
+                ];
+
+                breakpoints.forEach(([query, name]) => {
+                    const matches = window.matchMedia(query).matches;
+                    log('info', `📐 ${name} breakpoint: ${matches ? 'Active' : 'Inactive'}`, 'compatibility');
+                });
+
+                log('success', '✅ Media queries: Supported', 'compatibility');
+            } else {
+                log('error', '❌ Media queries: Not supported', 'compatibility');
+            }
+
+            // Browser detection
+            const userAgent = navigator.userAgent;
+            let browser = 'Unknown';
+            if (userAgent.indexOf('Chrome') > -1) browser = 'Chrome';
+            else if (userAgent.indexOf('Firefox') > -1) browser = 'Firefox';
+            else if (userAgent.indexOf('Safari') > -1) browser = 'Safari';
+            else if (userAgent.indexOf('Edge') > -1) browser = 'Edge';
+
+            log('info', `🌐 Browser: ${browser}`, 'compatibility');
+        }
+
+        // Performance tests
+        function testPerformance() {
+            log('info', '🚀 Testing performance...', 'performance');
+
+            // Performance timing
+            if (performance && performance.now) {
+                const startTime = performance.now();
+
+                // Simulate some work
+                setTimeout(() => {
+                    const endTime = performance.now();
+                    log('success', `⏱️ Timing precision: ${(endTime - startTime).toFixed(2)}ms`, 'performance');
+                }, 10);
+
+                log('success', '✅ High-resolution timing: Available', 'performance');
+            } else {
+                log('warning', '⚠️ High-resolution timing: Not available', 'performance');
+            }
+
+            // Memory info (Chrome only)
+            if (performance.memory) {
+                const memory = performance.memory;
+                log('info', `💾 Memory - Used: ${(memory.usedJSHeapSize / 1048576).toFixed(2)}MB, Limit: ${(memory.jsHeapSizeLimit / 1048576).toFixed(2)}MB`, 'performance');
+            }
+
+            // Test requestAnimationFrame
+            if (requestAnimationFrame) {
+                const start = performance.now();
+                requestAnimationFrame(() => {
+                    const frameDuration = performance.now() - start;
+                    log('success', `🎯 Animation frame: ${frameDuration.toFixed(2)}ms`, 'performance');
+                });
+            }
+        }
+
+        // Initialize and run all tests
+        function initializeDebug() {
+            log('info', '🔍 Debug console initialized');
+
+            setTimeout(runSystemTests, 100);
+            setTimeout(testJavaScriptModules, 200);
+            setTimeout(testAnimationSystems, 300);
+            setTimeout(testCompatibility, 400);
+            setTimeout(testPerformance, 500);
+
+            log('info', '✨ All tests completed!', 'consoleOutput');
+        }
+
+        // Start debug when page loads
+        document.addEventListener('DOMContentLoaded', initializeDebug);
+
+        // Also load SVG sprites for testing
+        fetch('assets/sprites.svg')
+            .then(response => response.text())
+            .then(data => {
+                const div = document.createElement('div');
+                div.innerHTML = data;
+                div.style.display = 'none';
+                document.body.appendChild(div);
+                log('success', '✅ SVG sprites loaded successfully', 'systemTests');
+            })
+            .catch(error => {
+                log('error', `❌ SVG sprites failed to load: ${error.message}`, 'systemTests');
+            });
+    </script>
+</body>
+</html>

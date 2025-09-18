@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navbar Behavior Test - Production vs Replica</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            height: 80vh;
+        }
+        .comparison-item {
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            position: relative;
+        }
+        .production {
+            border-color: #28a745;
+        }
+        .replica {
+            border-color: #007bff;
+        }
+        .comparison-item h3 {
+            margin: 0 0 10px 0;
+            padding: 10px;
+            border-radius: 4px;
+            color: white;
+            text-align: center;
+        }
+        .production h3 {
+            background: #28a745;
+        }
+        .replica h3 {
+            background: #007bff;
+        }
+        iframe {
+            width: 100%;
+            height: calc(100% - 60px);
+            border: none;
+            border-radius: 4px;
+        }
+        .instructions {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        .test-checklist {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        .test-checklist h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+        .checklist li {
+            padding: 5px 0;
+            position: relative;
+            padding-left: 25px;
+        }
+        .checklist li:before {
+            content: "☐";
+            position: absolute;
+            left: 0;
+            color: #666;
+        }
+        .observation {
+            background: #e8f5e8;
+            border: 1px solid #c3e6cb;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .difference {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .controls {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .test-button {
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .test-button:hover {
+            background: #0056b3;
+        }
+        .device-controls {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .device-button {
+            background: #6c757d;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 3px;
+        }
+        .device-button.active {
+            background: #007bff;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🔍 Navbar Behavior Analysis</h1>
+        <p><strong>Live comparison: Production vs Replica navigation behavior</strong></p>
+
+        <div class="instructions">
+            <h3>📋 Testing Instructions</h3>
+            <p><strong>1. Navigation Menu Items:</strong> Check if all 6 menu items are present and in correct order</p>
+            <p><strong>2. Scroll Behavior:</strong> Scroll down on both sites and observe navbar behavior</p>
+            <p><strong>3. Mobile Behavior:</strong> Switch to mobile view and test hamburger menu</p>
+            <p><strong>4. Interactive Elements:</strong> Test clicking navigation items and observe responses</p>
+        </div>
+
+        <div class="device-controls">
+            <h3>📱 Device Testing</h3>
+            <button class="device-button active" onclick="setViewport('desktop')">🖥️ Desktop (1200px)</button>
+            <button class="device-button" onclick="setViewport('tablet')">📱 Tablet (768px)</button>
+            <button class="device-button" onclick="setViewport('mobile')">📱 Mobile (375px)</button>
+        </div>
+
+        <div class="controls">
+            <button class="test-button" onclick="refreshBoth()">🔄 Refresh Both</button>
+            <button class="test-button" onclick="scrollBoth()">📜 Test Scroll Behavior</button>
+            <button class="test-button" onclick="toggleDevTools()">🔧 Toggle Dev Tools</button>
+        </div>
+
+        <div class="comparison-grid" id="comparison-grid">
+            <div class="comparison-item production">
+                <h3>🌐 Production Site (stengardegetgard.com)</h3>
+                <iframe id="production-frame" src="https://stengardegetgard.com/"></iframe>
+            </div>
+            <div class="comparison-item replica">
+                <h3>🏠 Your Replica (Local)</h3>
+                <iframe id="replica-frame" src="./index.html"></iframe>
+            </div>
+        </div>
+
+        <div class="test-checklist">
+            <h3>✅ Navigation Test Checklist</h3>
+
+            <h4>Menu Items Verification:</h4>
+            <ul class="checklist">
+                <li>Mathantverk is first menu item</li>
+                <li>Ostar is second menu item</li>
+                <li>Om oss is third menu item</li>
+                <li>Recept is fourth menu item</li>
+                <li>Kalender is fifth menu item</li>
+                <li>Kontakt is sixth menu item</li>
+            </ul>
+
+            <h4>Desktop Navigation Behavior:</h4>
+            <ul class="checklist">
+                <li>Navigation bar visible on page load</li>
+                <li>All 6 menu items visible horizontally</li>
+                <li>Logo centered between menu items</li>
+                <li>Navbar shows/hides correctly on scroll</li>
+                <li>Background changes on scroll</li>
+            </ul>
+
+            <h4>Mobile Navigation Behavior:</h4>
+            <ul class="checklist">
+                <li>Hamburger menu visible on mobile</li>
+                <li>Desktop menu hidden on mobile</li>
+                <li>Mobile menu contains all 6 items</li>
+                <li>Mobile menu animation works correctly</li>
+                <li>Overlay appears when menu opens</li>
+            </ul>
+
+            <h4>Interactive Behavior:</h4>
+            <ul class="checklist">
+                <li>Menu items are clickable</li>
+                <li>Hover effects work correctly</li>
+                <li>Active states show for current page</li>
+                <li>Smooth transitions and animations</li>
+            </ul>
+        </div>
+
+        <div id="observations">
+            <h3>📝 Observations & Differences</h3>
+            <div id="observation-list">
+                <!-- Observations will be added here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentViewport = 'desktop';
+        const observationList = document.getElementById('observation-list');
+
+        function addObservation(type, message) {
+            const div = document.createElement('div');
+            div.className = type;
+            div.innerHTML = `<strong>${type === 'observation' ? '✅' : '❌'}</strong> ${message}`;
+            observationList.appendChild(div);
+        }
+
+        function setViewport(device) {
+            const grid = document.getElementById('comparison-grid');
+            const productionFrame = document.getElementById('production-frame');
+            const replicaFrame = document.getElementById('replica-frame');
+
+            // Update button states
+            document.querySelectorAll('.device-button').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            let width, height;
+            switch(device) {
+                case 'mobile':
+                    width = '375px';
+                    height = '600px';
+                    break;
+                case 'tablet':
+                    width = '768px';
+                    height = '600px';
+                    break;
+                default:
+                    width = '100%';
+                    height = 'calc(100% - 60px)';
+            }
+
+            productionFrame.style.width = width;
+            productionFrame.style.height = height;
+            replicaFrame.style.width = width;
+            replicaFrame.style.height = height;
+
+            if (device !== 'desktop') {
+                grid.style.gridTemplateColumns = '1fr';
+                grid.style.height = 'auto';
+            } else {
+                grid.style.gridTemplateColumns = '1fr 1fr';
+                grid.style.height = '80vh';
+            }
+
+            currentViewport = device;
+            addObservation('observation', `Switched to ${device} viewport (${width})`);
+        }
+
+        function refreshBoth() {
+            document.getElementById('production-frame').src = 'https://stengardegetgard.com/';
+            document.getElementById('replica-frame').src = './index.html';
+            addObservation('observation', 'Both iframes refreshed');
+        }
+
+        function scrollBoth() {
+            try {
+                const productionDoc = document.getElementById('production-frame').contentDocument;
+                const replicaDoc = document.getElementById('replica-frame').contentDocument;
+
+                if (productionDoc) {
+                    productionDoc.defaultView.scrollTo(0, 500);
+                }
+                if (replicaDoc) {
+                    replicaDoc.defaultView.scrollTo(0, 500);
+                }
+
+                addObservation('observation', 'Both pages scrolled to test navbar behavior');
+
+                // Check navbar visibility after scroll
+                setTimeout(() => {
+                    try {
+                        if (replicaDoc) {
+                            const navbar = replicaDoc.querySelector('.o-navbar');
+                            if (navbar) {
+                                const navbarTop = navbar.style.top;
+                                const isHidden = navbarTop === '-130px' || navbarTop.includes('-');
+                                addObservation(
+                                    isHidden ? 'observation' : 'difference',
+                                    `Replica navbar after scroll: ${isHidden ? 'hidden' : 'visible'} (top: ${navbarTop})`
+                                );
+                            }
+                        }
+                    } catch (e) {
+                        addObservation('difference', 'Cannot access replica navbar due to iframe restrictions');
+                    }
+                }, 1000);
+
+            } catch (error) {
+                addObservation('difference', `Scroll test failed: ${error.message}`);
+            }
+        }
+
+        function toggleDevTools() {
+            addObservation('observation', 'Open browser dev tools and inspect both navigation bars');
+            console.log('🔧 Compare these elements:');
+            console.log('Production: Look for main navigation structure');
+            console.log('Replica: .o-navbar and .c-navigation-lg-list elements');
+        }
+
+        // Monitor iframe loads
+        document.getElementById('production-frame').onload = function() {
+            addObservation('observation', 'Production site loaded');
+        };
+
+        document.getElementById('replica-frame').onload = function() {
+            addObservation('observation', 'Replica site loaded');
+        };
+
+        // Initial setup
+        addObservation('observation', 'Navigation behavior test initialized');
+
+        // Auto-analyze navigation after load
+        setTimeout(() => {
+            addObservation('observation', 'Ready for testing! Use the controls above to compare navigation behavior.');
+        }, 2000);
+    </script>
+</body>
+</html>
